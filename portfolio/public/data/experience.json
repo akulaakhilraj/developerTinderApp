@@ -1,0 +1,38 @@
+[
+  {
+    "company": "Acme Corp",
+    "role": "Senior Frontend Engineer",
+    "period": "2022 — Present",
+    "description": "Leading the development of a design system and modern frontend architecture.",
+    "highlights": [
+      "Shipped a component library used across 5 product teams",
+      "Cut bundle size by 38% with code splitting and tree-shaking",
+      "Mentored 4 engineers and introduced performance budgets"
+    ],
+    "technologies": ["TypeScript", "React", "Vite", "Playwright", "TailwindCSS"]
+  },
+  {
+    "company": "Globex",
+    "role": "Full Stack Engineer",
+    "period": "2020 — 2022",
+    "description": "Built end-to-end features across the stack, collaborating with design and product.",
+    "highlights": [
+      "Designed and implemented a multi-tenant RBAC system",
+      "Improved API latency by 45% via caching and query tuning",
+      "Drove migration from REST to GraphQL for key services"
+    ],
+    "technologies": ["Node.js", "Express", "PostgreSQL", "GraphQL", "React"]
+  },
+  {
+    "company": "Initech",
+    "role": "Software Engineer",
+    "period": "2018 — 2020",
+    "description": "Worked on internal tools and customer-facing dashboards.",
+    "highlights": [
+      "Implemented CI/CD pipelines reducing deploy time by 70%",
+      "Introduced automated testing increasing coverage to 85%",
+      "Collaborated with cross-functional teams to deliver quarterly OKRs"
+    ],
+    "technologies": ["Python", "Django", "Celery", "Redis", "Vue.js"]
+  }
+]

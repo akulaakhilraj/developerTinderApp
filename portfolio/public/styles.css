@@ -1,0 +1,225 @@
+:root {
+  --bg: #0b1020;
+  --bg-soft: #121a33;
+  --text: #e6eaf2;
+  --muted: #9aa3b2;
+  --accent: #7c9dff;
+  --accent-2: #52e0b3;
+  --border: #26314f;
+  --shadow: rgba(0, 0, 0, 0.35);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  padding: 0;
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+  color: var(--text);
+  background: radial-gradient(1200px 600px at 10% -10%, #1a245a 0%, transparent 50%),
+              radial-gradient(1200px 800px at 90% 10%, #0e5c54 0%, transparent 45%),
+              var(--bg);
+}
+
+h1, h2, h3 {
+  margin: 0 0 12px 0;
+}
+
+h1 { font-size: 40px; line-height: 1.15; }
+
+h2 { font-size: 28px; margin-bottom: 16px; }
+
+.lead { color: var(--muted); font-size: 18px; }
+
+.accent { color: var(--accent); }
+
+.muted { color: var(--muted); }
+
+/* Layout */
+.topbar {
+  position: sticky;
+  top: 0;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  background: rgba(11, 16, 32, 0.7);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  z-index: 50;
+}
+
+.topbar__brand { font-weight: 700; letter-spacing: 0.2px; }
+.topbar__spacer { flex: 1; }
+
+.icon-button {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px var(--shadow);
+  cursor: pointer;
+}
+
+.hamburger {
+  width: 18px;
+  height: 2px;
+  background: var(--text);
+  position: relative;
+}
+.hamburger::before, .hamburger::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 18px;
+  height: 2px;
+  background: var(--text);
+}
+.hamburger::before { top: -6px; }
+.hamburger::after { top: 6px; }
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 260px;
+  background: rgba(18, 26, 51, 0.9);
+  backdrop-filter: blur(12px);
+  border-right: 1px solid var(--border);
+  transform: translateX(-100%);
+  transition: transform 200ms ease;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 12px;
+}
+.sidebar.open { transform: translateX(0); }
+
+.sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 16px 8px;
+  border-bottom: 1px solid var(--border);
+}
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+.brand__text { display: flex; flex-direction: column; }
+.brand__name { font-weight: 700; }
+.brand__role { color: var(--muted); font-size: 12px; }
+
+.sidebar__nav { display: flex; flex-direction: column; padding: 16px 8px; gap: 6px; }
+.nav__link {
+  color: var(--text);
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+}
+.nav__link:hover { background: rgba(255,255,255,0.04); border-color: var(--border); }
+
+.sidebar__footer { margin-top: auto; padding: 12px 8px; }
+
+/* Overlay */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+  z-index: 55;
+}
+.overlay.visible { opacity: 1; pointer-events: auto; }
+
+/* Content */
+.content {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 16px 32px 16px;
+}
+
+.section { margin: 32px 0; }
+.section--alt { background: rgba(255, 255, 255, 0.03); padding: 24px; border: 1px solid var(--border); border-radius: 12px; }
+.section--hero { padding: 24px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255, 255, 255, 0.03); }
+
+.hero__actions { display: flex; gap: 12px; margin-top: 16px; }
+
+/* Experience */
+.experience__list { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.experience__item { border: 1px solid var(--border); background: rgba(255,255,255,0.03); border-radius: 12px; padding: 16px; }
+.experience__header { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; }
+.experience__role { font-weight: 600; }
+.experience__company { color: var(--accent); font-weight: 600; }
+.experience__period { color: var(--muted); }
+.experience__desc { color: var(--text); margin-top: 8px; }
+.experience__tags { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { font-size: 12px; color: var(--text); border: 1px solid var(--border); background: rgba(255,255,255,0.03); padding: 4px 8px; border-radius: 999px; }
+
+/* Forms */
+.form { max-width: 640px; }
+.form__row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+label { color: var(--muted); font-size: 14px; }
+input, textarea {
+  width: 100%;
+  padding: 12px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text);
+  outline: none;
+}
+input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(124, 157, 255, 0.15); }
+
+.required { color: #ff9a9a; }
+
+.form__status { min-height: 20px; color: var(--muted); margin-top: 8px; }
+.form__status.success { color: var(--accent-2); }
+.form__status.error { color: #ff9a9a; }
+
+/* Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--text);
+}
+.button--primary { background: linear-gradient(135deg, var(--accent), #a099ff); color: #0a0f23; border-color: transparent; font-weight: 700; }
+.button--secondary { background: rgba(255,255,255,0.06); }
+.button--ghost { background: transparent; }
+.button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* Footer */
+.footer { border-top: 1px solid var(--border); padding: 24px 16px; color: var(--muted); text-align: center; }
+
+/* Desktop sidebar behavior */
+@media (min-width: 1024px) {
+  .sidebar { transform: none; position: sticky; top: 0; height: 100vh; }
+  body { display: grid; grid-template-columns: 260px 1fr; }
+  .topbar { position: sticky; top: 0; grid-column: 2; }
+  .content, .footer { grid-column: 2; }
+  .overlay { display: none; }
+}
